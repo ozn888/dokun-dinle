@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Dokun ve Dinle</title>
-<meta name="claude:search" content="Dokun ve Dinle, 18-24 aylık bebekler için Türkçe konuşan bir dokunma oyunu. Renklere, sayılara, hayvanlara ve şekillere dokununca adını sesli söyler; soru oyununda çocuğa 'Mavi hangisi?' gibi sorular sorar ve doğru cevapta yıldızlarla kutlar. Büyük renkli düğmeler, ebeveyn kilidi ve ayarlar içerir; tablette çevrimdışı çalışacak şekilde tasarlanmıştır.">
+<meta name="claude:search" content="Dokun ve Dinle, 18-24 aylık bebekler için Türkçe konuşan bir dokunma oyunu. Renklere, sayılara, hayvanlara ve şekillere dokununca adını sesli söyler; soru oyununda çocuğa 'Mavi hangisi?' gibi sorular sorar ve doğru cevapta yıldızlarla kutlar. Boyama bölümünde büyük parçalı basit resimler dokunarak renklendirilir. Büyük renkli düğmeler, ebeveyn kilidi ve ayarlar içerir; tablette çevrimdışı çalışacak şekilde tasarlanmıştır.">
 <meta name="theme-color" content="#ef476f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -35,10 +35,10 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .t:active{transform:scale(.97)}
 .t .pv{font-size:34cqmin;line-height:1;display:flex;gap:4cqmin;align-items:center}
 .t b{font-size:clamp(20px,11cqmin,46px)}
-.t.q{grid-row:span 2;background:var(--acc)}
+.t.q{background:var(--acc)}
 .t.q .pv{width:48cqmin;height:48cqmin;border-radius:50%;background:#fff;color:var(--acc);justify-content:center;font-size:36cqmin}
 .dots i{width:15cqmin;height:15cqmin;border-radius:50%;border:1.2cqmin solid #fff}
-@media (orientation:portrait){#tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.4fr 1fr 1fr}.t.q{grid-row:auto;grid-column:span 2}}
+@media (orientation:portrait){#tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}}
 #vwarn{margin:0;font-size:15px;background:#fff;border-radius:12px;padding:10px 14px;display:none}
 </style>
 <section id="menu" class="screen on">
@@ -48,6 +48,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
   </header>
   <div id="tiles">
     <button class="t q" data-m="quiz"><span class="pv">?</span><b>Soru oyunu</b></button>
+    <button class="t" data-m="paint" style="background:#fb8500"><span class="pv"><svg width="1em" height="1em" viewBox="0 0 200 200" stroke="#fff" stroke-width="9" stroke-linejoin="round"><path fill="#43a047" d="M104 50 C114 26 146 22 158 30 C148 52 122 58 104 50Z"/><path fill="#e53935" d="M100 62 C80 46 38 50 34 96 C30 142 66 182 100 172 C134 182 170 142 166 96 C162 50 120 46 100 62Z"/></svg></span><b>Boyama</b></button>
     <button class="t" data-m="color" style="background:#118ab2"><span class="pv dots"><i style="background:#e53935"></i><i style="background:#fdd835"></i><i style="background:#43a047"></i><i style="background:#f06292"></i></span><b>Renkler</b></button>
     <button class="t" data-m="number" style="background:#06a77d"><span class="pv">123</span><b>Sayılar</b></button>
     <button class="t" data-m="animal" style="background:#ffb703;color:#2d2a4a"><span class="pv">🐱</span><b>Hayvanlar</b></button>
@@ -57,11 +58,11 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 </section>
 
 <style>
-#play .top{display:flex;align-items:center;gap:2vmin;height:clamp(64px,12vmin,110px)}
+#play .top,#paint .top{display:flex;align-items:center;gap:2vmin;height:clamp(64px,12vmin,110px)}
 .home{flex:none;height:100%;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p,0)*1turn),#fff 0);display:grid;place-items:center;box-shadow:0 4px 0 rgba(45,42,74,.12)}
 .home span{width:80%;height:80%;border-radius:50%;background:#fff;display:grid;place-items:center}
 .rbtn{flex:none;height:80%;aspect-ratio:1;border-radius:50%;background:var(--sup);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-#say{flex:1;text-align:center;font-size:clamp(22px,6vmin,60px);line-height:1.05;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#say,.ttl{flex:1;text-align:center;font-size:clamp(22px,6vmin,60px);line-height:1.05;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #stars{display:flex;gap:4px;font-size:clamp(18px,4vmin,34px)}
 #stars i{font-style:normal;opacity:.2;filter:grayscale(1)}
 #stars i.f{opacity:1;filter:none}
@@ -89,13 +90,36 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 </style>
 <section id="play" class="screen">
   <div class="top">
-    <button class="home" id="home" aria-label="Menüye dön (basılı tutun)"><span><svg width="55%" height="55%" viewBox="0 0 24 24" fill="#2d2a4a"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></span></button>
+    <button class="home" aria-label="Menüye dön (basılı tutun)"><span><svg width="55%" height="55%" viewBox="0 0 24 24" fill="#2d2a4a"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></span></button>
     <div id="say"></div>
     <div id="stars" hidden></div>
     <button class="rbtn" id="again" aria-label="Soruyu tekrar sor" hidden><svg width="55%" height="55%" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
     <button class="rbtn" id="more" aria-label="Yeni karışım" style="background:#ffb703"><svg width="50%" height="50%" viewBox="0 0 24 24" fill="none" stroke="#2d2a4a" stroke-width="2.6" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
   </div>
   <div id="board"></div>
+</section>
+
+<style>
+.pwrap{flex:1;display:flex;gap:2.5vmin;min-height:0}
+#canvas{flex:1;min-height:0;background:#fff;border-radius:4vmin;box-shadow:0 1.2vmin 0 rgba(45,42,74,.12);display:grid;place-items:center;padding:2vmin}
+#canvas svg{width:100%;height:100%;display:block}
+#canvas .rg,#canvas .dt{stroke:#2d2a4a;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+#canvas .rg{cursor:pointer;transition:fill .2s}
+#canvas .dt{pointer-events:none}
+#pal{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vmin;align-content:center;width:clamp(120px,24vmin,230px)}
+.sw{aspect-ratio:1;border-radius:50%;background:var(--k);box-shadow:0 .8vmin 0 rgba(0,0,0,.15);transition:transform .15s}
+.sw[aria-pressed=true]{transform:scale(1.12);box-shadow:0 0 0 .8vmin #fff,0 0 0 1.5vmin #2d2a4a}
+@media (orientation:portrait){.pwrap{flex-direction:column}#pal{width:auto;grid-template-columns:repeat(4,minmax(0,1fr));padding:1vmin 8vmin 0}}
+</style>
+<section id="paint" class="screen">
+  <div class="top">
+    <button class="home" aria-label="Menüye dön (basılı tutun)"><span><svg width="55%" height="55%" viewBox="0 0 24 24" fill="#2d2a4a"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></span></button>
+    <button class="rbtn" id="pPrev" aria-label="Önceki resim" style="background:#ffb703"><svg width="50%" height="50%" viewBox="0 0 24 24" fill="#2d2a4a"><path d="M16 3 6 12l10 9z"/></svg></button>
+    <div id="pName" class="ttl"></div>
+    <button class="rbtn" id="pUndo" aria-label="Geri al" style="background:#fff"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="#2d2a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="rbtn" id="pNext" aria-label="Sonraki resim" style="background:#ffb703"><svg width="50%" height="50%" viewBox="0 0 24 24" fill="#2d2a4a"><path d="M8 3l10 9-10 9z"/></svg></button>
+  </div>
+  <div class="pwrap"><div id="canvas"></div><div id="pal"></div></div>
 </section>
 
 <style>
@@ -256,7 +280,9 @@ function build(m){
 }
 
 function start(m){
-  mode=m;clearT();busy=false;goFull();audio();show('play');
+  mode=m;clearT();busy=false;goFull();audio();
+  if(m==='paint'){show('paint');startPaint();return}
+  show('play');
   const q=m==='quiz';
   $('#again').hidden=!q;$('#stars').hidden=!q;$('#more').hidden=q;
   if(q){score=0;renderStars();newQ()}
@@ -355,7 +381,7 @@ $('#more').addEventListener('click',()=>{if(!mode||mode==='quiz')return;items=bu
 document.querySelectorAll('.t').forEach(t=>t.addEventListener('click',()=>start(t.dataset.m)));
 
 /* ev düğmesi: basılı tut */
-const home=$('#home');let hp=null;
+document.querySelectorAll('.home').forEach(home=>{let hp=null;
 home.addEventListener('pointerdown',e=>{
   e.preventDefault();const t0=performance.now();
   const f=now=>{const p=Math.min(1,(now-t0)/1200);home.style.setProperty('--p',p);
@@ -363,8 +389,50 @@ home.addEventListener('pointerdown',e=>{
   hp=requestAnimationFrame(f);
 });
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>home.addEventListener(ev,()=>{if(hp){cancelAnimationFrame(hp);hp=null;home.style.setProperty('--p',0);toast('Çıkmak için evi basılı tutun')}}));
+});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mode)goMenu()});
 addEventListener('contextmenu',e=>e.preventDefault());
+
+/* boyama */
+const INK='#2d2a4a';
+const sunRays=(()=>{let d='';for(let i=0;i<8;i++){const a=i*Math.PI/4,p=(r,o)=>(100+r*Math.cos(a+o)).toFixed(1)+' '+(100+r*Math.sin(a+o)).toFixed(1);d+=`M${p(48,-.3)} L${p(94,0)} L${p(48,.3)}Z`}return d})();
+const petals=Array.from({length:5},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return `<circle class="rg" cx="${(100+36*Math.cos(a)).toFixed(1)}" cy="${(78+36*Math.sin(a)).toFixed(1)}" r="27"/>`}).join('');
+const wing='<path class="rg" d="M96 96 C70 36 18 38 24 76 C28 102 62 110 96 102Z"/><path class="rg" d="M96 108 C64 110 38 132 50 156 C66 172 92 146 96 116Z"/>';
+const PICS=[
+ {n:'Elma',s:`<path class="dt" fill="#795548" d="M95 26h10v36H95z"/><path class="rg" d="M104 50 C114 26 146 22 158 30 C148 52 122 58 104 50Z"/><path class="rg" d="M100 62 C80 46 38 50 34 96 C30 142 66 182 100 172 C134 182 170 142 166 96 C162 50 120 46 100 62Z"/>`},
+ {n:'Güneş',s:`<path class="rg" d="${sunRays}"/><circle class="rg" cx="100" cy="100" r="52"/><circle class="dt" fill="${INK}" cx="82" cy="92" r="5"/><circle class="dt" fill="${INK}" cx="118" cy="92" r="5"/><path class="dt" fill="none" d="M80 114 Q100 134 120 114"/>`},
+ {n:'Balık',s:`<polygon class="rg" points="140,100 186,62 186,138"/><path class="rg" d="M66 70 C76 34 112 34 122 70Z"/><ellipse class="rg" cx="92" cy="104" rx="62" ry="42"/><circle class="dt" fill="${INK}" cx="60" cy="96" r="5"/><path class="dt" fill="none" d="M36 114 Q46 118 52 112"/><circle class="dt" fill="none" cx="30" cy="50" r="7"/><circle class="dt" fill="none" cx="46" cy="28" r="5"/>`},
+ {n:'Ev',s:`<rect class="rg" x="128" y="36" width="22" height="44"/><polygon class="rg" points="24,96 100,28 176,96"/><rect class="rg" x="40" y="94" width="120" height="88"/><rect class="rg" x="84" y="124" width="32" height="58" rx="4"/><rect class="rg" x="50" y="108" width="26" height="26"/><rect class="rg" x="124" y="108" width="26" height="26"/><circle class="dt" fill="${INK}" cx="109" cy="156" r="2"/>`},
+ {n:'Çiçek',s:`<rect class="rg" x="93" y="104" width="14" height="86" rx="4"/><path class="rg" d="M104 166 C120 142 152 140 164 150 C150 170 122 174 104 166Z"/>${petals}<circle class="rg" cx="100" cy="78" r="23"/>`},
+ {n:'Araba',s:`<path class="rg" d="M56 96 L80 54 H128 L154 96Z"/><path class="rg" d="M86 64 H122 L138 92 H70Z"/><rect class="rg" x="20" y="92" width="162" height="50" rx="14"/><circle class="rg" cx="62" cy="146" r="23"/><circle class="rg" cx="140" cy="146" r="23"/><circle class="dt" fill="#fff" cx="62" cy="146" r="6"/><circle class="dt" fill="#fff" cx="140" cy="146" r="6"/>`},
+ {n:'Kelebek',s:`${wing}<g transform="translate(200 0) scale(-1 1)">${wing}</g><ellipse class="rg" cx="100" cy="106" rx="12" ry="48"/><path class="dt" fill="none" d="M96 62 Q86 36 72 28M104 62 Q114 36 128 28"/>`},
+ {n:'Balonlar',s:`<path class="dt" fill="none" d="M62 112 Q76 150 100 190M138 112 Q124 150 100 190M100 144 V190"/><ellipse class="rg" cx="62" cy="70" rx="34" ry="42"/><ellipse class="rg" cx="138" cy="70" rx="34" ry="42"/><ellipse class="rg" cx="100" cy="102" rx="34" ry="42"/>`},
+ {n:'Ağaç',s:`<ellipse class="rg" cx="100" cy="184" rx="86" ry="12"/><rect class="rg" x="84" y="112" width="32" height="74"/><path class="rg" d="M58 124 C26 124 22 82 48 72 C42 40 80 24 100 40 C120 24 158 40 152 72 C178 82 174 124 142 124Z"/>`},
+ {n:'Kedi',s:`<polygon class="rg" points="44,94 54,24 98,62"/><polygon class="rg" points="156,94 146,24 102,62"/><ellipse class="rg" cx="100" cy="112" rx="66" ry="58"/><circle class="dt" fill="${INK}" cx="76" cy="100" r="6"/><circle class="dt" fill="${INK}" cx="124" cy="100" r="6"/><path class="dt" fill="#f06292" d="M91 118 H109 L100 128Z"/><path class="dt" fill="none" d="M100 128 Q92 140 82 134M100 128 Q108 140 118 134M68 122 H34M68 130 L36 140M132 122 H166M132 130 L164 140"/>`}
+];
+const PAL=COLORS.slice(0,8);
+let pIdx=0,pCol=PAL[0],undo=[],pDone=false,pLast=0;
+function renderPal(){$('#pal').innerHTML=PAL.map((c,i)=>`<button class="sw" style="--k:${c.c}" data-c="${i}" aria-label="${c.n}" aria-pressed="${c===pCol}"></button>`).join('')}
+function startPaint(){renderPal();loadPic(pIdx)}
+function loadPic(i){
+  pIdx=(i+PICS.length)%PICS.length;const p=PICS[pIdx];
+  $('#canvas').innerHTML=`<svg viewBox="0 0 200 200" aria-label="${p.n}">${p.s}</svg>`;
+  $('#canvas').querySelectorAll('.rg').forEach(r=>r.setAttribute('fill','#ffffff'));
+  $('#pName').textContent=p.n;undo=[];pDone=false;$('#pNext').classList.remove('hint');
+  speak(`${p.n}! Hadi boyayalım.`);
+}
+$('#pal').addEventListener('pointerdown',e=>{const b=e.target.closest('.sw');if(!b)return;e.preventDefault();pCol=PAL[+b.dataset.c];renderPal();fx('pop');speak(pCol.n+'!')});
+$('#canvas').addEventListener('pointerdown',e=>{
+  const r=e.target.closest('.rg');if(!r)return;e.preventDefault();
+  const now=Date.now();if(now-pLast<150)return;pLast=now;
+  const prev=r.getAttribute('fill');if(prev===pCol.c)return;
+  undo.push([r,prev]);r.setAttribute('fill',pCol.c);fx('pop');speak(pCol.n+'!');
+  const all=[...$('#canvas').querySelectorAll('.rg')].every(x=>x.getAttribute('fill')!=='#ffffff');
+  if(all&&!pDone){pDone=true;const p=PICS[pIdx];later(()=>{burst($('#canvas'),26,42);fx('win');speak(`${p.n} bitti! Çok güzel!`,true);$('#pNext').classList.add('hint')},500)}
+});
+$('#pUndo').addEventListener('click',()=>{const u=undo.pop();if(u){u[0].setAttribute('fill',u[1]);fx('soft')}});
+$('#pPrev').addEventListener('click',()=>loadPic(pIdx-1));
+$('#pNext').addEventListener('click',()=>loadPic(pIdx+1));
 
 /* ayarlar */
 const OPTS=[
