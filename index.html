@@ -36,6 +36,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .t .pv{font-size:34cqmin;line-height:1;display:flex;gap:4cqmin;align-items:center}
 .t b{font-size:clamp(20px,11cqmin,46px)}
 .t.q{background:var(--acc);grid-row:span 2}
+.t.wide{grid-column:span 2}
 .t.q .pv{width:48cqmin;height:48cqmin;border-radius:50%;background:#fff;color:var(--acc);justify-content:center;font-size:36cqmin}
 .dots i{width:15cqmin;height:15cqmin;border-radius:50%;border:1.2cqmin solid #fff}
 @media (orientation:portrait){#tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}.t.q{grid-row:auto;grid-column:span 2}}
@@ -50,10 +51,9 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
     <button class="t q" data-m="quiz"><span class="pv">?</span><b>Soru oyunu</b></button>
     <button class="t" data-m="paint" style="background:#fb8500"><span class="pv"><svg width="1em" height="1em" viewBox="0 0 200 200" stroke="#fff" stroke-width="9" stroke-linejoin="round"><path fill="#43a047" d="M104 50 C114 26 146 22 158 30 C148 52 122 58 104 50Z"/><path fill="#e53935" d="M100 62 C80 46 38 50 34 96 C30 142 66 182 100 172 C134 182 170 142 166 96 C162 50 120 46 100 62Z"/></svg></span><b>Boyama</b></button>
     <button class="t" data-m="puzzle" style="background:#264653"><span class="pv"><svg width="1em" height="1em" viewBox="0 0 100 100" fill="#ffd166"><path d="M18 30h20a11 11 0 1 1 22 0h20v20a11 11 0 1 1 0 22v18H60a11 11 0 1 0-22 0H18V72a11 11 0 1 0 0-22z"/></svg></span><b>Yapboz</b></button>
-    <button class="t" data-m="spot" style="background:#e76f51"><span class="pv">🚗</span><b>Yolda ne var?</b></button>
     <button class="t" data-m="bub" style="background:#48cae4"><span class="pv"><svg width="1em" height="1em" viewBox="0 0 100 100" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="5"><circle cx="38" cy="58" r="30"/><circle cx="74" cy="30" r="18"/><circle cx="80" cy="76" r="11"/></svg></span><b>Baloncuk</b></button>
     <button class="t" data-m="shadow" style="background:#3d405b"><span class="pv"><span style="filter:brightness(0) invert(1)">🐘</span></span><b>Gölge</b></button>
-    <button class="t" data-m="sleep" style="background:#1d3557"><span class="pv"><svg width="1em" height="1em" viewBox="0 0 100 100" fill="#ffd166"><path d="M62 12a40 40 0 1 0 28 62A34 34 0 0 1 62 12z"/><circle cx="80" cy="22" r="4"/><circle cx="90" cy="44" r="3"/></svg></span><b>Uyku</b></button>
+    <button class="t wide" data-m="sleep" style="background:#1d3557"><span class="pv"><svg width="1em" height="1em" viewBox="0 0 100 100" fill="#ffd166"><path d="M62 12a40 40 0 1 0 28 62A34 34 0 0 1 62 12z"/><circle cx="80" cy="22" r="4"/><circle cx="90" cy="44" r="3"/></svg></span><b>Uyku</b></button>
     <button class="t" data-m="color" style="background:#118ab2"><span class="pv dots"><i style="background:#e53935"></i><i style="background:#fdd835"></i><i style="background:#43a047"></i><i style="background:#f06292"></i></span><b>Renkler</b></button>
     <button class="t" data-m="number" style="background:#06a77d"><span class="pv">123</span><b>Sayılar</b></button>
     <button class="t" data-m="animal" style="background:#ffb703;color:#2d2a4a"><span class="pv">🐱</span><b>Hayvanlar</b></button>
