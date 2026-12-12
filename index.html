@@ -281,7 +281,7 @@ function build(m){
 
 function start(m){
   mode=m;clearT();busy=false;goFull();audio();
-  if(m==='paint'){show('paint');startPaint();return}
+  if(m==='paint'){if(hasTTS)speechSynthesis.cancel();show('paint');startPaint();return}
   show('play');
   const q=m==='quiz';
   $('#again').hidden=!q;$('#stars').hidden=!q;$('#more').hidden=q;
@@ -419,16 +419,15 @@ function loadPic(i){
   $('#canvas').innerHTML=`<svg viewBox="0 0 200 200" aria-label="${p.n}">${p.s}</svg>`;
   $('#canvas').querySelectorAll('.rg').forEach(r=>r.setAttribute('fill','#ffffff'));
   $('#pName').textContent=p.n;undo=[];pDone=false;$('#pNext').classList.remove('hint');
-  speak(`${p.n}! Hadi boyayalım.`);
 }
-$('#pal').addEventListener('pointerdown',e=>{const b=e.target.closest('.sw');if(!b)return;e.preventDefault();pCol=PAL[+b.dataset.c];renderPal();fx('pop');speak(pCol.n+'!')});
+$('#pal').addEventListener('pointerdown',e=>{const b=e.target.closest('.sw');if(!b)return;e.preventDefault();pCol=PAL[+b.dataset.c];renderPal();fx('pop')});
 $('#canvas').addEventListener('pointerdown',e=>{
   const r=e.target.closest('.rg');if(!r)return;e.preventDefault();
   const now=Date.now();if(now-pLast<150)return;pLast=now;
   const prev=r.getAttribute('fill');if(prev===pCol.c)return;
-  undo.push([r,prev]);r.setAttribute('fill',pCol.c);fx('pop');speak(pCol.n+'!');
+  undo.push([r,prev]);r.setAttribute('fill',pCol.c);fx('pop');
   const all=[...$('#canvas').querySelectorAll('.rg')].every(x=>x.getAttribute('fill')!=='#ffffff');
-  if(all&&!pDone){pDone=true;const p=PICS[pIdx];later(()=>{burst($('#canvas'),26,42);fx('win');speak(`${p.n} bitti! Çok güzel!`,true);$('#pNext').classList.add('hint')},500)}
+  if(all&&!pDone){pDone=true;const p=PICS[pIdx];later(()=>{burst($('#canvas'),26,42);fx('win');$('#pNext').classList.add('hint')},500)}
 });
 $('#pUndo').addEventListener('click',()=>{const u=undo.pop();if(u){u[0].setAttribute('fill',u[1]);fx('soft')}});
 $('#pPrev').addEventListener('click',()=>loadPic(pIdx-1));
