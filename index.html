@@ -68,7 +68,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .home,.lockb{flex:none;height:100%;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p,0)*1turn),#fff 0);display:grid;place-items:center;box-shadow:0 4px 0 rgba(45,42,74,.12)}
 .home span,.lockb span{width:80%;height:80%;border-radius:50%;background:#fff;display:grid;place-items:center}
 .rbtn{flex:none;height:80%;aspect-ratio:1;border-radius:50%;background:var(--sup);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-#say,.ttl{flex:1;text-align:center;font-size:clamp(22px,6vmin,60px);line-height:1.05;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#say,.ttl{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(22px,6vmin,60px);line-height:1.08;overflow:hidden;overflow-wrap:anywhere;padding:0 4px}
 #stars{display:flex;gap:4px;font-size:clamp(18px,4vmin,34px)}
 #stars i{font-style:normal;opacity:.2;filter:grayscale(1)}
 #stars i.f{opacity:1;filter:none}
@@ -303,6 +303,9 @@ const NUMW=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','
 const PRAISE=['Aferin!','Harika!','Bravo!','Süpersin!','Çok güzel!','Yaşasın!'];
 const INTRO={color:'Renklere dokun!',number:'Sayılara dokun!',animal:'Hayvanlara dokun!',shape:'Şekillere dokun!'};
 
+const posTrack={};
+function placeAt(key,n){const t=posTrack[key]||(posTrack[key]={last:-1,run:0});let i=Math.random()*n|0;
+  if(i===t.last&&t.run>=1)i=(i+1+(Math.random()*(n-1)|0))%n;t.run=i===t.last?t.run+1:0;t.last=i;return i}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
 const low=s=>s.toLocaleLowerCase('tr-TR');
@@ -365,7 +368,16 @@ function fx(k){
 let mode=null,items=[],timers=[],lastTap=0,busy=false,Q=null,wrong=0,score=0,lastQ='';
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function fitT(el){
+  if(!el||!el.clientHeight)return;el.style.fontSize='';
+  let fs=parseFloat(getComputedStyle(el).fontSize);
+  while((el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)&&fs>13){fs-=1;el.style.fontSize=fs+'px'}
+}
+const fitAll=()=>document.querySelectorAll('.screen.on #say,.screen.on .ttl').forEach(fitT);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));fitAll()}
+{const mo=new MutationObserver(ms=>ms.forEach(m=>{const t=(m.target.nodeType===3?m.target.parentElement:m.target).closest('#say,.ttl');t&&fitT(t)}));
+document.querySelectorAll('#say,.ttl').forEach(t=>mo.observe(t,{childList:true,characterData:true,subtree:true}));
+addEventListener('resize',fitAll);}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 let wake=null;
 function goFull(){
@@ -471,6 +483,7 @@ function newQ(){
   let c=pick(pool);
   if(promptOf(c)===lastQ&&pool.length>1)c=pool.find(p=>p!==c);
   Q=c;lastQ=promptOf(Q);
+  pool.splice(pool.indexOf(Q),1);pool.splice(placeAt('quiz',pool.length+1),0,Q);items=pool;
   render(true);
   later(()=>say(promptOf(Q)),250);
 }
@@ -698,7 +711,7 @@ $('#bubA').addEventListener('pointerdown',e=>{
 const SHPOOL=['🐱','🐶','🐮','🐑','🦆','🐔','🐦','🐝','🐸','🦁','🐴','🐷','🐘','🦒','🐢','🐰','🦋','🍎','🚗','🎈','🌳','🚲','☂️','⭐'];
 let sh=null;
 function shNew(){
-  const opts=shuffle(SHPOOL).slice(0,S.choices),t=pick(opts);sh={t,opts,wrong:0,busy:false};
+  const pk=shuffle(SHPOOL),t=pk[0],opts=pk.slice(1,S.choices);opts.splice(placeAt('shadow',S.choices),0,t);sh={t,opts,wrong:0,busy:false};
   $('#shT').innerHTML=`<span class="emo">${t}</span>`;
   $('#shC').innerHTML=opts.map((o,i)=>`<button class="it sil" data-i="${i}" aria-label="Gölge ${i+1}"><span class="emo">${o}</span></button>`).join('');
 }
