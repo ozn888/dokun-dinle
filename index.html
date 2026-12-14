@@ -763,7 +763,7 @@ function bubSpawn(){
   const A=$('#bubA'),W=A.clientWidth,H=A.clientHeight,sz=Math.min(W,H)*(.17+Math.random()*.13),el=document.createElement('div');
   el.className='bub';el.style.cssText=`width:${sz}px;height:${sz}px;--h:${Math.random()*360|0}`;
   let filled=false;
-  if(Math.random()<.6){filled=true;if(!bubTypes.length)bubTypes=shuffle(['shape','animal','number']);const ty=bubTypes.shift(),col=pick(SHC);
+  if(Math.random()<.4){filled=true;if(!bubTypes.length)bubTypes=shuffle(['shape','animal','number']);const ty=bubTypes.shift(),col=pick(SHC);
     if(ty==='shape')el.innerHTML=`<span class="bc" style="width:${sz*.52}px;height:${sz*.52}px">${shapeSvg(pick(SHAPES).k,col)}</span>`;
     else if(ty==='animal')el.innerHTML=`<span style="font-size:${sz*.46}px;line-height:1">${pick(ANIMALS).e}</span>`;
     else el.innerHTML=`<span class="bn" style="font-size:${sz*.56}px;color:${col}">${1+(Math.random()*5|0)}</span>`;}
