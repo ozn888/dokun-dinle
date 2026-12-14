@@ -802,7 +802,12 @@ const FLW=[
 function mkCloud(A,W,H,x,yf){const w=Math.min(W,H)*(.3+Math.random()*.08),el=document.createElement('div');el.className='cld';el.innerHTML=CLD;el.style.width=w+'px';A.appendChild(el);
   const c={el,x,yf,w,v:14+Math.random()*14,used:false};c.el.style.transform=`translate(${x}px,${yf*H}px)`;clouds.push(c);return c}
 let flowers=[],ins=[],cloudN=3,nextCloud=0,nextIns=0;
-function rainStart(){
+const MSH=[
+ c=>`<svg viewBox="0 0 60 100"><path d="M22 60 H38 V95 Q30 99 22 95Z" fill="#f6e7cb" stroke="#cbb994" stroke-width="2"/><path d="M3 64 C3 28 57 28 57 64Z" fill="${c}"/><circle cx="17" cy="50" r="5" fill="#fff"/><circle cx="33" cy="40" r="4.5" fill="#fff"/><circle cx="45" cy="54" r="4" fill="#fff"/></svg>`,
+ c=>`<svg viewBox="0 0 60 100"><path d="M25 52 H35 V95 Q30 99 25 95Z" fill="#f6e7cb" stroke="#cbb994" stroke-width="2"/><path d="M8 56 C8 22 52 22 52 56 Q30 62 8 56Z" fill="${c}"/><path d="M14 54 Q30 59 46 54" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg>`];
+const MSC=['#e53935','#8d5524','#fb8c00','#a1887f'];
+let gBag=[];
+function rainStart(){gBag=[];
   const A=$('#rainA');A.innerHTML='<div class="gr"></div><svg class="sun2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#ffd166"/></svg>';
   const W=A.clientWidth,H=A.clientHeight;cloudN=W>H?4:3;rSlots=Array(10).fill(false);rCount=0;clouds=[];flowers=[];ins=[];
   for(let i=0;i<cloudN;i++)mkCloud(A,W,H,W/cloudN*i+Math.random()*40,.05+(i%2)*.16);
@@ -845,8 +850,9 @@ $('#rainA').addEventListener('pointerdown',e=>{
   rSlots.forEach((u,i)=>{const dd=Math.abs((i+.5)/10-cxp);if(!u&&dd<bd){bd=dd;best=i}});
   if(best<0)return;rSlots[best]=true;rCount++;
   setTimeout(()=>{if(mode!=='rain')return;const f=document.createElement('div'),h=Math.min(W,H)*(.18+Math.random()*.06);
-    f.className='flw';f.style.left=((best+.5)*10)+'%';f.style.width=(h*.6)+'px';f.style.height=h+'px';f.innerHTML=pick(FLW)(pick(SHC));A.insertBefore(f,A.children[1]);
-    setTimeout(()=>flowers.push({el:f,busy:false}),1000)},750);
+    if(!gBag.length)gBag=shuffle(['f','m']);const kind=gBag.shift();
+    f.className='flw';f.style.left=((best+.5)*10)+'%';f.style.width=(h*.6)+'px';f.style.height=h+'px';f.innerHTML=kind==='m'?pick(MSH)(pick(MSC)):pick(FLW)(pick(SHC));A.insertBefore(f,A.children[1]);
+    if(kind==='f')setTimeout(()=>flowers.push({el:f,busy:false}),1000)},750);
   if(rCount>=10)later(finishGame,9000);
 });
 
