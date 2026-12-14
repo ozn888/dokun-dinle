@@ -453,7 +453,7 @@ function build(m){
 
 function start(m){
   if(isLocked()){showRest();return}
-  qCount=0;pFin=0;zFin=0;shCount=0;bubMade=0;bubFin=false;bubPop=0;bubTypes=[];
+  qCount=0;pFin=0;zFin=0;shCount=0;bubMade=0;bubFin=false;bubPop=0;bubTypes=[];bubBag=[];
   mode=m;clearT();busy=false;goFull();audio();
   if(m==='paint'){if(hasTTS)speechSynthesis.cancel();show('paint');startPaint();return}
   if(m==='spot'){show('spot');spNew();return}
@@ -763,7 +763,8 @@ function bubSpawn(){
   const A=$('#bubA'),W=A.clientWidth,H=A.clientHeight,sz=Math.min(W,H)*(.17+Math.random()*.13),el=document.createElement('div');
   el.className='bub';el.style.cssText=`width:${sz}px;height:${sz}px;--h:${Math.random()*360|0}`;
   let filled=false;
-  if(Math.random()<.4){filled=true;if(!bubTypes.length)bubTypes=shuffle(['shape','animal','number']);const ty=bubTypes.shift(),col=pick(SHC);
+  if(!bubBag.length)bubBag=shuffle([true,false]);
+  if(bubBag.shift()){filled=true;if(!bubTypes.length)bubTypes=shuffle(['shape','animal','number']);const ty=bubTypes.shift(),col=pick(SHC);
     if(ty==='shape')el.innerHTML=`<span class="bc" style="width:${sz*.52}px;height:${sz*.52}px">${shapeSvg(pick(SHAPES).k,col)}</span>`;
     else if(ty==='animal')el.innerHTML=`<span style="font-size:${sz*.46}px;line-height:1">${pick(ANIMALS).e}</span>`;
     else el.innerHTML=`<span class="bn" style="font-size:${sz*.56}px;color:${col}">${1+(Math.random()*5|0)}</span>`;}
@@ -889,7 +890,7 @@ $('#sky').addEventListener('pointerdown',e=>{
 });
 
 /* oyun süresi ve kapanış */
-let bubPop=0,bubTypes=[],qCount=0,pFin=0,zFin=0,shCount=0,bubMade=0,bubFin=false,slowF=1,used=0,lastTick=Date.now();
+let bubBag=[],bubPop=0,bubTypes=[],qCount=0,pFin=0,zFin=0,shCount=0,bubMade=0,bubFin=false,slowF=1,used=0,lastTick=Date.now();
 const REAL=[['⚽','Şimdi gerçek topumuzu bulalım!'],['📚','Hadi bir kitap okuyalım!'],['🧸','Oyuncak ayını bulalım mı?'],['🥤','Biraz su içelim!'],['🪟','Hadi pencereden bakalım!'],['🧱','Hadi bloklarla oynayalım!']];
 const isLocked=()=>{try{return localStorage.getItem('dd-lock')==='1'}catch(e){return false}};
 function applyFade(p){
